@@ -1,0 +1,2039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Didi Arba - Exquisite One-of-a-Kind Pearl Necklaces</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pearl: #FDFBF7;
+            --cream: #F5F1E8;
+            --charcoal: #1A1A1A;
+            --gold: #C9A96E;
+            --dove: #8B8B8B;
+            --dark-gold: #A88B5C;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--pearl);
+            color: var(--charcoal);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* NAVIGATION */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(253, 251, 247, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(26, 26, 26, 0.06);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        nav.scrolled {
+            background: rgba(253, 251, 247, 0.98);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.03);
+        }
+
+        .nav-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 24px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            font-weight: 400;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--charcoal);
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .logo:hover {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 48px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--charcoal);
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 400;
+            transition: all 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-links a:hover:after,
+        .nav-links a.active:after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-actions button {
+            background: none;
+            border: none;
+            color: var(--charcoal);
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            font-weight: 400;
+            transition: color 0.3s ease;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .nav-actions button:hover {
+            color: var(--gold);
+        }
+
+        .cart-count {
+            background: var(--gold);
+            color: var(--pearl);
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            margin-left: 8px;
+        }
+
+        /* MOBILE NAV */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .mobile-menu-btn span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--charcoal);
+            margin: 5px 0;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            height: 100vh;
+            background: var(--pearl);
+            z-index: 999;
+            transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 100px 48px;
+        }
+
+        .mobile-menu.open {
+            right: 0;
+        }
+
+        .mobile-menu-close {
+            position: absolute;
+            top: 32px;
+            right: 48px;
+            background: none;
+            border: none;
+            font-size: 32px;
+            cursor: pointer;
+            color: var(--charcoal);
+        }
+
+        .mobile-nav-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        .mobile-nav-links a {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32px;
+            color: var(--charcoal);
+            text-decoration: none;
+            font-weight: 300;
+            transition: color 0.3s ease;
+        }
+
+        .mobile-nav-links a:hover {
+            color: var(--gold);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--pearl) 100%);
+            padding: 120px 48px 80px;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(201, 169, 110, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(201, 169, 110, 0.06) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            animation: heroFadeIn 1.2s cubic-bezier(0.4, 0, 0.2, 1) 0.3s backwards;
+        }
+
+        @keyframes heroFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(56px, 8vw, 96px);
+            font-weight: 300;
+            letter-spacing: 8px;
+            margin-bottom: 24px;
+            text-transform: uppercase;
+            line-height: 1.1;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(14px, 2vw, 18px);
+            letter-spacing: 4px;
+            color: var(--dove);
+            font-weight: 300;
+            text-transform: uppercase;
+            margin-bottom: 64px;
+            line-height: 1.6;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 16px;
+            color: var(--charcoal);
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 20px 48px;
+            border: 1px solid var(--charcoal);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            background: transparent;
+            cursor: pointer;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 400;
+        }
+
+        .hero-cta:hover {
+            background: var(--charcoal);
+            color: var(--pearl);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(26, 26, 26, 0.15);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 48px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--dove);
+            animation: scrollPulse 2s ease-in-out infinite;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        @keyframes scrollPulse {
+            0%, 100% {
+                opacity: 0.5;
+                transform: translate(-50%, 0);
+            }
+            50% {
+                opacity: 1;
+                transform: translate(-50%, -10px);
+            }
+        }
+
+        .scroll-indicator::after {
+            content: '→';
+            font-size: 16px;
+        }
+
+        /* HORIZONTAL SCROLL SECTION */
+        .scroll-section {
+            position: relative;
+            background: var(--charcoal);
+            color: var(--pearl);
+        }
+
+        .scroll-container {
+            display: flex;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+            scroll-behavior: smooth;
+        }
+
+        .scroll-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .collection-slide {
+            min-width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            scroll-snap-align: start;
+            position: relative;
+            padding: 120px 80px 80px;
+        }
+
+        .collection-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            max-width: 1600px;
+            width: 100%;
+            align-items: center;
+        }
+
+        .collection-image-wrapper {
+            position: relative;
+            aspect-ratio: 3/4;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(201, 169, 110, 0.08), rgba(139, 139, 139, 0.08));
+            border: 1px solid rgba(253, 251, 247, 0.08);
+        }
+
+        .collection-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            filter: brightness(0.95) contrast(1.05);
+        }
+
+        .collection-image-wrapper:hover .collection-image {
+            transform: scale(1.08);
+        }
+
+        .detail-badge {
+            position: absolute;
+            background: rgba(253, 251, 247, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 12px 20px;
+            border: 1px solid var(--gold);
+            color: var(--charcoal);
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 400;
+            pointer-events: none;
+            animation: badgeFade 0.6s ease-out;
+        }
+
+        @keyframes badgeFade {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .detail-badge.top-left {
+            top: 32px;
+            left: 32px;
+        }
+
+        .detail-badge.bottom-right {
+            bottom: 32px;
+            right: 32px;
+        }
+
+        .collection-info {
+            padding: 40px;
+        }
+
+        .collection-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(40px, 5vw, 64px);
+            font-weight: 300;
+            letter-spacing: 4px;
+            margin-bottom: 32px;
+            line-height: 1.2;
+        }
+
+        .collection-description {
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--cream);
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .spec-list {
+            list-style: none;
+            margin-bottom: 48px;
+        }
+
+        .spec-item {
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 12px;
+            padding-left: 24px;
+            position: relative;
+            font-weight: 400;
+        }
+
+        .spec-item::before {
+            content: '—';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+        }
+
+        .collection-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 16px;
+            color: var(--pearl);
+            text-decoration: none;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 18px 40px;
+            border: 1px solid var(--pearl);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            background: transparent;
+            cursor: pointer;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 400;
+        }
+
+        .collection-cta:hover {
+            background: var(--pearl);
+            color: var(--charcoal);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(253, 251, 247, 0.2);
+        }
+
+        /* PROGRESS INDICATOR */
+        .progress-dots {
+            position: fixed;
+            bottom: 48px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 16px;
+            z-index: 100;
+        }
+
+        .progress-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(253, 251, 247, 0.25);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .progress-dot.active {
+            background: var(--pearl);
+            transform: scale(1.5);
+        }
+
+        .progress-dot:hover {
+            background: var(--cream);
+        }
+
+        /* COLLECTION PAGE */
+        .collection-page {
+            padding: 120px 48px 80px;
+            min-height: 100vh;
+        }
+
+        .collection-hero {
+            max-width: 1600px;
+            margin: 0 auto 120px;
+            text-align: center;
+        }
+
+        .collection-hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(48px, 6vw, 80px);
+            font-weight: 300;
+            letter-spacing: 6px;
+            margin-bottom: 24px;
+            text-transform: uppercase;
+        }
+
+        .collection-hero-subtitle {
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--dove);
+            max-width: 700px;
+            margin: 0 auto 48px;
+            font-weight: 300;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 64px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            cursor: pointer;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .product-image-wrapper {
+            aspect-ratio: 3/4;
+            overflow: hidden;
+            background: var(--cream);
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.1);
+        }
+
+        .product-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-weight: 400;
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+        }
+
+        .product-description {
+            font-size: 13px;
+            color: var(--dove);
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        /* PRODUCT DETAIL PAGE */
+        .product-detail {
+            padding: 120px 48px 80px;
+            min-height: 100vh;
+        }
+
+        .product-detail-grid {
+            display: grid;
+            grid-template-columns: 60% 40%;
+            gap: 80px;
+            max-width: 1800px;
+            margin: 0 auto;
+        }
+
+        .product-gallery {
+            position: sticky;
+            top: 120px;
+            height: fit-content;
+        }
+
+        .main-image-wrapper {
+            aspect-ratio: 3/4;
+            overflow: hidden;
+            background: var(--cream);
+            margin-bottom: 24px;
+            cursor: zoom-in;
+        }
+
+        .main-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .main-image-wrapper:hover .main-image {
+            transform: scale(1.05);
+        }
+
+        .thumbnail-strip {
+            display: flex;
+            gap: 16px;
+            overflow-x: auto;
+            scrollbar-width: thin;
+        }
+
+        .thumbnail {
+            width: 100px;
+            height: 130px;
+            object-fit: cover;
+            cursor: pointer;
+            opacity: 0.6;
+            transition: opacity 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .thumbnail:hover,
+        .thumbnail.active {
+            opacity: 1;
+        }
+
+        .product-detail-info {
+            padding: 40px 0;
+        }
+
+        .breadcrumb {
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--dove);
+            margin-bottom: 32px;
+        }
+
+        .breadcrumb a {
+            color: var(--dove);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--gold);
+        }
+
+        .product-detail-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(36px, 4vw, 56px);
+            font-weight: 300;
+            letter-spacing: 4px;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .product-tagline {
+            font-size: 16px;
+            color: var(--dove);
+            margin-bottom: 48px;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        .spec-section {
+            margin-bottom: 48px;
+            padding-bottom: 48px;
+            border-bottom: 1px solid rgba(26, 26, 26, 0.08);
+        }
+
+        .spec-section h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            font-weight: 400;
+            margin-bottom: 24px;
+            letter-spacing: 2px;
+        }
+
+        .spec-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .spec-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            padding: 12px 0;
+        }
+
+        .spec-label {
+            color: var(--dove);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 11px;
+        }
+
+        .spec-value {
+            font-weight: 400;
+            color: var(--charcoal);
+        }
+
+        .product-story {
+            font-size: 15px;
+            line-height: 1.8;
+            color: var(--charcoal);
+            margin-bottom: 48px;
+            font-weight: 300;
+        }
+
+        .inquiry-cta {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            color: var(--pearl);
+            background: var(--charcoal);
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 24px 48px;
+            border: none;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 400;
+        }
+
+        .inquiry-cta:hover {
+            background: var(--gold);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(26, 26, 26, 0.2);
+        }
+
+        /* ATELIER PAGE */
+        .atelier-page {
+            padding: 120px 48px 80px;
+        }
+
+        .atelier-hero {
+            max-width: 900px;
+            margin: 0 auto 120px;
+            text-align: center;
+        }
+
+        .atelier-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(48px, 6vw, 80px);
+            font-weight: 300;
+            letter-spacing: 6px;
+            margin-bottom: 32px;
+            text-transform: uppercase;
+        }
+
+        .atelier-intro {
+            font-size: 18px;
+            line-height: 1.8;
+            color: var(--dove);
+            font-weight: 300;
+        }
+
+        .atelier-section {
+            max-width: 1400px;
+            margin: 0 auto 120px;
+        }
+
+        .atelier-section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(32px, 4vw, 48px);
+            font-weight: 300;
+            letter-spacing: 4px;
+            margin-bottom: 48px;
+            text-align: center;
+        }
+
+        .atelier-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .atelier-text {
+            font-size: 16px;
+            line-height: 1.9;
+            color: var(--charcoal);
+            font-weight: 300;
+        }
+
+        .atelier-text p {
+            margin-bottom: 24px;
+        }
+
+        .atelier-image {
+            aspect-ratio: 4/5;
+            background: var(--cream);
+            overflow: hidden;
+        }
+
+        .atelier-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* JOURNAL PAGE */
+        .journal-page {
+            padding: 120px 48px 80px;
+            min-height: 100vh;
+        }
+
+        .journal-hero {
+            max-width: 1600px;
+            margin: 0 auto 80px;
+            text-align: center;
+        }
+
+        .journal-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(48px, 6vw, 80px);
+            font-weight: 300;
+            letter-spacing: 6px;
+            margin-bottom: 24px;
+            text-transform: uppercase;
+        }
+
+        .article-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 64px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .article-card {
+            cursor: pointer;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .article-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .article-image {
+            aspect-ratio: 16/10;
+            background: var(--cream);
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+
+        .article-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .article-card:hover .article-image img {
+            transform: scale(1.1);
+        }
+
+        .article-category {
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 12px;
+            font-weight: 400;
+        }
+
+        .article-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            font-weight: 400;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+            line-height: 1.3;
+        }
+
+        .article-excerpt {
+            font-size: 14px;
+            color: var(--dove);
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        /* INQUIRY MODAL */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(26, 26, 26, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 48px;
+            animation: modalFadeIn 0.3s ease-out;
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .modal-content {
+            background: var(--pearl);
+            max-width: 600px;
+            width: 100%;
+            padding: 64px;
+            position: relative;
+            animation: modalSlideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            background: none;
+            border: none;
+            font-size: 32px;
+            cursor: pointer;
+            color: var(--charcoal);
+            transition: color 0.3s ease;
+            line-height: 1;
+        }
+
+        .modal-close:hover {
+            color: var(--gold);
+        }
+
+        .modal-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 36px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            margin-bottom: 32px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--dove);
+            margin-bottom: 8px;
+            font-weight: 400;
+        }
+
+        .form-input,
+        .form-textarea,
+        .form-select {
+            width: 100%;
+            padding: 16px;
+            border: 1px solid rgba(26, 26, 26, 0.15);
+            background: var(--pearl);
+            font-family: 'Outfit', sans-serif;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            font-weight: 300;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus,
+        .form-select:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 20px;
+            background: var(--charcoal);
+            color: var(--pearl);
+            border: none;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 400;
+            margin-top: 16px;
+        }
+
+        .form-submit:hover {
+            background: var(--gold);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(26, 26, 26, 0.2);
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--charcoal);
+            color: var(--pearl);
+            padding: 80px 48px 48px;
+        }
+
+        .footer-content {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 80px;
+            margin-bottom: 64px;
+        }
+
+        .footer-brand {
+            max-width: 400px;
+        }
+
+        .footer-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-weight: 400;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+
+        .footer-tagline {
+            font-size: 14px;
+            line-height: 1.8;
+            color: var(--cream);
+            font-weight: 300;
+        }
+
+        .footer-section h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 16px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            margin-bottom: 24px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-size: 13px;
+            transition: color 0.3s ease;
+            font-weight: 300;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding-top: 48px;
+            border-top: 1px solid rgba(253, 251, 247, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: var(--dove);
+        }
+
+        /* LOADING */
+        .page-loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--pearl);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: loaderFadeOut 0.8s ease-out 0.5s forwards;
+        }
+
+        @keyframes loaderFadeOut {
+            to {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+        .loader-ring {
+            width: 60px;
+            height: 60px;
+            border: 3px solid var(--cream);
+            border-top-color: var(--gold);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .nav-container {
+                padding: 20px 32px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .collection-grid,
+            .product-detail-grid,
+            .atelier-content,
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            .collection-slide {
+                padding: 100px 32px 80px;
+            }
+
+            .detail-badge {
+                font-size: 9px;
+                padding: 10px 16px;
+            }
+
+            .product-grid,
+            .article-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-gallery {
+                position: static;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .nav-container {
+                padding: 16px 24px;
+            }
+
+            .hero,
+            .collection-page,
+            .product-detail,
+            .atelier-page,
+            .journal-page {
+                padding: 100px 24px 60px;
+            }
+
+            .collection-slide {
+                padding: 100px 24px 80px;
+            }
+
+            .hero-title {
+                letter-spacing: 4px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+
+            .modal-content {
+                padding: 40px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        // Collections Data
+        const collectionsData = [
+            {
+                id: 'jardin-de-chantilly',
+                name: 'Jardin de Chantilly',
+                tagline: 'French Baroque Elegance',
+                description: 'Inspired by the pristine gardens of the Château de Chantilly, this collection features baroque South Sea pearls with natural cream-to-golden overtones. Each pearl hand-selected for its unique surface character and luminosity.',
+                specs: [
+                    '18-20mm Baroque South Sea Pearls',
+                    'Hand-Knotted on Double Silk Thread',
+                    'Bespoke 18K Gold Magnetic Clasp',
+                    'Natural Cream to Golden Overtones',
+                    'Certified CIBJO Grading'
+                ],
+                badge1: '18-20mm South Sea',
+                badge2: '18K Gold Clasp',
+                image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=800&h=1200&fit=crop&q=90'
+            },
+            {
+                id: 'torre-del-greco',
+                name: 'Torre del Greco',
+                tagline: 'Mediterranean Dark Beauty',
+                description: 'Named after the legendary Italian coral town, this collection showcases Tahitian pearls with deep peacock overtones. A tribute to Mediterranean craftsmanship and the dark beauty of volcanic waters.',
+                specs: [
+                    '15-17mm Tahitian Pearls',
+                    'Peacock Green to Charcoal Spectrum',
+                    'Hand-Matched for Color Harmony',
+                    'Sterling Silver Diamond Clasp',
+                    'AAA Luster Grade'
+                ],
+                badge1: '15-17mm Tahitian',
+                badge2: 'Peacock Overtones',
+                image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=800&h=1200&fit=crop&q=90'
+            },
+            {
+                id: 'di-dynasty',
+                name: 'Di Dynasty',
+                tagline: 'Imperial Rose Perfection',
+                description: 'Classical elegance reimagined. This collection features perfectly matched Akoya pearls with rare rose overtones, evoking the refined aesthetics of imperial Chinese courts.',
+                specs: [
+                    '10-12mm Japanese Akoya Pearls',
+                    'Rare Rose Overtone Selection',
+                    'Mirror-Finish Luster',
+                    'Platinum Ball Clasp',
+                    'Museum-Quality Matching'
+                ],
+                badge1: '10-12mm Akoya',
+                badge2: 'Rose Overtones',
+                image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=800&h=1200&fit=crop&q=90'
+            },
+            {
+                id: 'narmadas-gift',
+                name: "Narmada's Gift",
+                tagline: 'Nature\'s Spontaneous Creation',
+                description: "Nature's spontaneous creation. This collection celebrates the organic beauty of Keshi pearls—entirely nacre, born without human intervention. Each piece tells a story of serendipity.",
+                specs: [
+                    '16-19mm All-Nacre Keshi Pearls',
+                    'Organic Baroque Formations',
+                    'High Silk Content Surface',
+                    '22K Gold Handcrafted Clasp',
+                    'One-of-a-Kind Shapes'
+                ],
+                badge1: '16-19mm Keshi',
+                badge2: 'Natural Formation',
+                image: 'https://images.unsplash.com/photo-1611085583191-a3b181a88401?w=800&h=1200&fit=crop&q=90'
+            }
+        ];
+
+        // Article Data
+        const articlesData = [
+            {
+                id: 1,
+                category: 'Pearl Education',
+                title: 'Understanding Pearl Luster: The Key to Quality',
+                excerpt: 'Luster is the most important factor in determining a pearl\'s value. Learn how to identify exceptional quality.',
+                image: 'https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?w=800&h=600&fit=crop&q=90'
+            },
+            {
+                id: 2,
+                category: 'Collection Stories',
+                title: 'The Journey to Jardin de Chantilly',
+                excerpt: 'How a visit to the French château inspired our most elegant collection.',
+                image: 'https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?w=800&h=600&fit=crop&q=90'
+            },
+            {
+                id: 3,
+                category: 'Craftsmanship',
+                title: 'The Art of Hand-Knotting: Ancient Technique, Modern Excellence',
+                excerpt: 'Each pearl is individually knotted on silk thread, a tradition spanning centuries.',
+                image: 'https://images.unsplash.com/photo-1611652022419-a9419f74343a?w=800&h=600&fit=crop&q=90'
+            },
+            {
+                id: 4,
+                category: 'Care Guide',
+                title: 'Preserving Your Investment: Pearl Care Essentials',
+                excerpt: 'Proper care ensures your pearls maintain their beauty for generations.',
+                image: 'https://images.unsplash.com/photo-1513610540512-7472b803c8b8?w=800&h=600&fit=crop&q=90'
+            },
+            {
+                id: 5,
+                category: 'Collector Profile',
+                title: 'Three Generations of Pearl Collectors',
+                excerpt: 'A conversation with a family whose passion for pearls spans decades.',
+                image: 'https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?w=800&h=600&fit=crop&q=90'
+            },
+            {
+                id: 6,
+                category: 'Investment',
+                title: 'Why Natural Pearls Appreciate in Value',
+                excerpt: 'Understanding the factors that make pearls sound investment pieces.',
+                image: 'https://images.unsplash.com/photo-1523359346063-d879354c0ea5?w=800&h=600&fit=crop&q=90'
+            }
+        ];
+
+        // Navigation Component
+        function Navigation({ currentPage, onNavigate, onInquire }) {
+            const [scrolled, setScrolled] = useState(false);
+            const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+            useEffect(() => {
+                const handleScroll = () => {
+                    setScrolled(window.scrollY > 50);
+                };
+                window.addEventListener('scroll', handleScroll);
+                return () => window.removeEventListener('scroll', handleScroll);
+            }, []);
+
+            return (
+                <>
+                    <nav className={scrolled ? 'scrolled' : ''}>
+                        <div className="nav-container">
+                            <div className="logo" onClick={() => onNavigate('home')}>
+                                Didi Arba
+                            </div>
+                            <ul className="nav-links">
+                                <li>
+                                    <a 
+                                        onClick={() => onNavigate('home')} 
+                                        className={currentPage === 'home' ? 'active' : ''}
+                                    >
+                                        Collections
+                                    </a>
+                                </li>
+                                <li>
+                                    <a 
+                                        onClick={() => onNavigate('atelier')}
+                                        className={currentPage === 'atelier' ? 'active' : ''}
+                                    >
+                                        The Atelier
+                                    </a>
+                                </li>
+                                <li>
+                                    <a 
+                                        onClick={() => onNavigate('journal')}
+                                        className={currentPage === 'journal' ? 'active' : ''}
+                                    >
+                                        Journal
+                                    </a>
+                                </li>
+                                <li>
+                                    <a onClick={onInquire}>
+                                        Inquire
+                                    </a>
+                                </li>
+                            </ul>
+                            <div className="nav-actions">
+                                <button>Search</button>
+                                <button>Account</button>
+                            </div>
+                            <button className="mobile-menu-btn" onClick={() => setMobileMenuOpen(true)}>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </button>
+                        </div>
+                    </nav>
+
+                    <div className={`mobile-menu ${mobileMenuOpen ? 'open' : ''}`}>
+                        <button className="mobile-menu-close" onClick={() => setMobileMenuOpen(false)}>×</button>
+                        <ul className="mobile-nav-links">
+                            <li><a onClick={() => { onNavigate('home'); setMobileMenuOpen(false); }}>Collections</a></li>
+                            <li><a onClick={() => { onNavigate('atelier'); setMobileMenuOpen(false); }}>The Atelier</a></li>
+                            <li><a onClick={() => { onNavigate('journal'); setMobileMenuOpen(false); }}>Journal</a></li>
+                            <li><a onClick={() => { onInquire(); setMobileMenuOpen(false); }}>Inquire</a></li>
+                        </ul>
+                    </div>
+                </>
+            );
+        }
+
+        // Home Page
+        function HomePage({ onNavigate, onInquire }) {
+            const scrollRef = useRef(null);
+            const [activeSlide, setActiveSlide] = useState(0);
+
+            useEffect(() => {
+                const handleScroll = () => {
+                    if (scrollRef.current) {
+                        const scrollPosition = scrollRef.current.scrollLeft;
+                        const slideWidth = window.innerWidth;
+                        const currentSlide = Math.round(scrollPosition / slideWidth);
+                        setActiveSlide(currentSlide);
+                    }
+                };
+
+                const scrollElement = scrollRef.current;
+                if (scrollElement) {
+                    scrollElement.addEventListener('scroll', handleScroll);
+                    return () => scrollElement.removeEventListener('scroll', handleScroll);
+                }
+            }, []);
+
+            const scrollToSlide = (index) => {
+                if (scrollRef.current) {
+                    scrollRef.current.scrollTo({
+                        left: index * window.innerWidth,
+                        behavior: 'smooth'
+                    });
+                }
+            };
+
+            return (
+                <>
+                    <section className="hero">
+                        <div className="hero-content">
+                            <h1 className="hero-title">Didi Arba</h1>
+                            <p className="hero-subtitle">
+                                Exquisite One-of-a-Kind Jewellery
+                            </p>
+                            <button 
+                                className="hero-cta" 
+                                onClick={() => {
+                                    document.querySelector('.scroll-section').scrollIntoView({ behavior: 'smooth' });
+                                }}
+                            >
+                                Explore Collections
+                                <span>→</span>
+                            </button>
+                        </div>
+                        <div className="scroll-indicator">Scroll to Explore</div>
+                    </section>
+
+                    <section className="scroll-section">
+                        <div className="scroll-container" ref={scrollRef}>
+                            {collectionsData.map((collection, index) => (
+                                <div key={collection.id} className="collection-slide">
+                                    <div className="collection-grid">
+                                        <div className="collection-image-wrapper">
+                                            <img 
+                                                src={collection.image} 
+                                                alt={collection.name}
+                                                className="collection-image"
+                                            />
+                                            <div className="detail-badge top-left">{collection.badge1}</div>
+                                            <div className="detail-badge bottom-right">{collection.badge2}</div>
+                                        </div>
+                                        <div className="collection-info">
+                                            <h2 className="collection-name serif">{collection.name}</h2>
+                                            <p className="collection-description">{collection.description}</p>
+                                            <ul className="spec-list">
+                                                {collection.specs.map((spec, i) => (
+                                                    <li key={i} className="spec-item">{spec}</li>
+                                                ))}
+                                            </ul>
+                                            <button 
+                                                className="collection-cta"
+                                                onClick={() => onNavigate('collection', collection.id)}
+                                            >
+                                                View Collection
+                                                <span>→</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+
+                        <div className="progress-dots">
+                            {collectionsData.map((_, index) => (
+                                <div
+                                    key={index}
+                                    className={`progress-dot ${activeSlide === index ? 'active' : ''}`}
+                                    onClick={() => scrollToSlide(index)}
+                                />
+                            ))}
+                        </div>
+                    </section>
+                </>
+            );
+        }
+
+        // Collection Page
+        function CollectionPage({ collectionId, onNavigate, onInquire }) {
+            const collection = collectionsData.find(c => c.id === collectionId);
+
+            if (!collection) return <div>Collection not found</div>;
+
+            const products = [
+                { id: 1, name: `${collection.name} Classic`, description: 'The signature piece of this collection' },
+                { id: 2, name: `${collection.name} Baroque`, description: 'Organic shapes, natural beauty' },
+                { id: 3, name: `${collection.name} Statement`, description: 'Bold presence, timeless elegance' }
+            ];
+
+            return (
+                <div className="collection-page">
+                    <div className="collection-hero">
+                        <h1 className="collection-hero-title serif">{collection.name}</h1>
+                        <p className="collection-hero-subtitle">{collection.tagline}</p>
+                        <p className="collection-hero-subtitle">{collection.description}</p>
+                    </div>
+
+                    <div className="product-grid">
+                        {products.map((product) => (
+                            <div 
+                                key={product.id}
+                                className="product-card"
+                                onClick={() => onNavigate('product', collectionId, product.id)}
+                            >
+                                <div className="product-image-wrapper">
+                                    <img 
+                                        src={collection.image} 
+                                        alt={product.name}
+                                        className="product-image"
+                                    />
+                                </div>
+                                <h3 className="product-name serif">{product.name}</h3>
+                                <p className="product-description">{product.description}</p>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            );
+        }
+
+        // Product Detail Page
+        function ProductPage({ collectionId, productId, onInquire }) {
+            const collection = collectionsData.find(c => c.id === collectionId);
+            const [activeImage, setActiveImage] = useState(0);
+
+            if (!collection) return <div>Product not found</div>;
+
+            const images = [collection.image, collection.image, collection.image, collection.image];
+
+            return (
+                <div className="product-detail">
+                    <div className="product-detail-grid">
+                        <div className="product-gallery">
+                            <div className="main-image-wrapper">
+                                <img 
+                                    src={images[activeImage]}
+                                    alt={collection.name}
+                                    className="main-image"
+                                />
+                            </div>
+                            <div className="thumbnail-strip">
+                                {images.map((img, index) => (
+                                    <img
+                                        key={index}
+                                        src={img}
+                                        alt={`View ${index + 1}`}
+                                        className={`thumbnail ${activeImage === index ? 'active' : ''}`}
+                                        onClick={() => setActiveImage(index)}
+                                    />
+                                ))}
+                            </div>
+                        </div>
+
+                        <div className="product-detail-info">
+                            <div className="breadcrumb">
+                                Collections / {collection.name} / Product
+                            </div>
+
+                            <h1 className="product-detail-title serif">{collection.name} Necklace</h1>
+                            <p className="product-tagline">{collection.description}</p>
+
+                            <div className="spec-section">
+                                <h3>Specifications</h3>
+                                <div className="spec-grid">
+                                    <div className="spec-row">
+                                        <span className="spec-label">Pearl Type</span>
+                                        <span className="spec-value">South Sea</span>
+                                    </div>
+                                    <div className="spec-row">
+                                        <span className="spec-label">Size</span>
+                                        <span className="spec-value">18-20mm</span>
+                                    </div>
+                                    <div className="spec-row">
+                                        <span className="spec-label">Luster</span>
+                                        <span className="spec-value">AAA</span>
+                                    </div>
+                                    <div className="spec-row">
+                                        <span className="spec-label">Clasp</span>
+                                        <span className="spec-value">18K Gold</span>
+                                    </div>
+                                    <div className="spec-row">
+                                        <span className="spec-label">Length</span>
+                                        <span className="spec-value">18 inches</span>
+                                    </div>
+                                    <div className="spec-row">
+                                        <span className="spec-label">Grading</span>
+                                        <span className="spec-value">CIBJO Certified</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="spec-section">
+                                <h3>Story</h3>
+                                <div className="product-story">
+                                    Each pearl in this collection has been carefully sourced from sustainable farms in the South Seas, where pristine waters produce some of the world's finest pearls. The baroque formations celebrate nature's imperfections, with each unique surface telling its own story. Hand-knotted on double silk thread using traditional techniques passed down through generations, this piece represents the pinnacle of pearl craftsmanship.
+                                </div>
+                            </div>
+
+                            <button className="inquiry-cta" onClick={onInquire}>
+                                Request Private Inquiry
+                                <span>→</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        // Atelier Page
+        function AtelierPage() {
+            return (
+                <div className="atelier-page">
+                    <div className="atelier-hero">
+                        <h1 className="atelier-title serif">The Atelier</h1>
+                        <p className="atelier-intro">
+                            Didi Arba is a jewellery house dedicated exclusively to pearl necklaces. 
+                            Designing pearl necklaces is rooted in a love for pearls, their quiet power, 
+                            and their timeless elegance.
+                        </p>
+                    </div>
+
+                    <div className="atelier-section">
+                        <h2 className="atelier-section-title serif">Our Philosophy</h2>
+                        <div className="atelier-content">
+                            <div className="atelier-text">
+                                <p>
+                                    Jewellery should be distinctive, rare, and deeply meaningful. At Didi Arba, 
+                                    we believe that true luxury lies not in mass production, but in the singular 
+                                    beauty of one-of-a-kind pieces.
+                                </p>
+                                <p>
+                                    Each necklace begins with the pearl itself. We spend months sourcing exceptional 
+                                    specimens, seeking out those rare pearls that possess not just technical perfection, 
+                                    but soul. A slight irregularity in shape, an unexpected play of color, a surface 
+                                    that catches light in a unique way—these are the qualities that make a pearl 
+                                    unforgettable.
+                                </p>
+                                <p>
+                                    Our commitment to exclusivity means that once a piece is created, it cannot be 
+                                    replicated. The exact combination of pearls, the specific arrangement, the 
+                                    hand-crafted clasp—these elements come together only once.
+                                </p>
+                            </div>
+                            <div className="atelier-image">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1611652022419-a9419f74343a?w=800&h=1000&fit=crop&q=90" 
+                                    alt="Craftsmanship"
+                                />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="atelier-section">
+                        <h2 className="atelier-section-title serif">Craftsmanship</h2>
+                        <div className="atelier-content">
+                            <div className="atelier-image">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1513610540512-7472b803c8b8?w=800&h=1000&fit=crop&q=90" 
+                                    alt="Hand Knotting"
+                                />
+                            </div>
+                            <div className="atelier-text">
+                                <p>
+                                    Every Didi Arba necklace is hand-knotted on double silk thread, a technique 
+                                    that requires years of training to master. Between each pearl sits a carefully 
+                                    tied knot—not just for aesthetic purposes, but to protect each pearl from 
+                                    touching its neighbor, preventing wear over time.
+                                </p>
+                                <p>
+                                    The process is meditative and precise. Each knot must be positioned exactly 
+                                    against the pearl's surface, tight enough to hold yet gentle enough not to 
+                                    damage. A single necklace can take days to complete, with hundreds of individual 
+                                    knots tied by hand.
+                                </p>
+                                <p>
+                                    Our clasps are commissioned from master goldsmiths, each one custom-designed to 
+                                    complement the specific character of the pearls it will secure. We work primarily 
+                                    in 18K and 22K gold, occasionally incorporating platinum or sterling silver when 
+                                    the design calls for it.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="atelier-section">
+                        <h2 className="atelier-section-title serif">Sourcing</h2>
+                        <div className="atelier-content">
+                            <div className="atelier-text">
+                                <p>
+                                    We maintain relationships with select pearl farms in the South Seas, Tahiti, 
+                                    Japan, and China. These are multi-generational operations that prioritize 
+                                    sustainability and quality over quantity.
+                                </p>
+                                <p>
+                                    Twice a year, we travel to evaluate new harvests in person. No photographs, 
+                                    no digital catalogs—only the direct experience of holding a pearl, feeling its 
+                                    weight, seeing how it catches light in different conditions. This traditional 
+                                    approach is time-intensive, but it's the only way to ensure we acquire truly 
+                                    exceptional specimens.
+                                </p>
+                                <p>
+                                    We specialize in natural-color pearls, never treated or artificially enhanced. 
+                                    The colors you see—the golden overtones of South Sea pearls, the deep peacock 
+                                    hues of Tahitians, the rose blush of Akoyas—these are nature's work, developed 
+                                    over years as the pearl forms within the oyster.
+                                </p>
+                            </div>
+                            <div className="atelier-image">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?w=800&h=1000&fit=crop&q=90" 
+                                    alt="Pearl Sourcing"
+                                />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        // Journal Page
+        function JournalPage() {
+            return (
+                <div className="journal-page">
+                    <div className="journal-hero">
+                        <h1 className="journal-title serif">Journal</h1>
+                    </div>
+
+                    <div className="article-grid">
+                        {articlesData.map((article) => (
+                            <div key={article.id} className="article-card">
+                                <div className="article-image">
+                                    <img src={article.image} alt={article.title} />
+                                </div>
+                                <div className="article-category">{article.category}</div>
+                                <h3 className="article-title serif">{article.title}</h3>
+                                <p className="article-excerpt">{article.excerpt}</p>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            );
+        }
+
+        // Inquiry Modal
+        function InquiryModal({ isOpen, onClose }) {
+            const [formData, setFormData] = useState({
+                name: '',
+                email: '',
+                phone: '',
+                collection: '',
+                message: ''
+            });
+
+            if (!isOpen) return null;
+
+            const handleSubmit = (e) => {
+                e.preventDefault();
+                alert('Thank you for your inquiry. We will respond within 24 hours.');
+                onClose();
+            };
+
+            return (
+                <div className="modal-overlay" onClick={onClose}>
+                    <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+                        <button className="modal-close" onClick={onClose}>×</button>
+                        <h2 className="modal-title serif">Private Inquiry</h2>
+                        <form onSubmit={handleSubmit}>
+                            <div className="form-group">
+                                <label className="form-label">Name *</label>
+                                <input
+                                    type="text"
+                                    className="form-input"
+                                    required
+                                    value={formData.name}
+                                    onChange={(e) => setFormData({...formData, name: e.target.value})}
+                                />
+                            </div>
+                            <div className="form-group">
+                                <label className="form-label">Email *</label>
+                                <input
+                                    type="email"
+                                    className="form-input"
+                                    required
+                                    value={formData.email}
+                                    onChange={(e) => setFormData({...formData, email: e.target.value})}
+                                />
+                            </div>
+                            <div className="form-group">
+                                <label className="form-label">Phone</label>
+                                <input
+                                    type="tel"
+                                    className="form-input"
+                                    value={formData.phone}
+                                    onChange={(e) => setFormData({...formData, phone: e.target.value})}
+                                />
+                            </div>
+                            <div className="form-group">
+                                <label className="form-label">Interested In</label>
+                                <select 
+                                    className="form-select"
+                                    value={formData.collection}
+                                    onChange={(e) => setFormData({...formData, collection: e.target.value})}
+                                >
+                                    <option value="">Select a collection</option>
+                                    {collectionsData.map(c => (
+                                        <option key={c.id} value={c.id}>{c.name}</option>
+                                    ))}
+                                    <option value="not-sure">Not sure yet</option>
+                                </select>
+                            </div>
+                            <div className="form-group">
+                                <label className="form-label">Message</label>
+                                <textarea
+                                    className="form-textarea"
+                                    value={formData.message}
+                                    onChange={(e) => setFormData({...formData, message: e.target.value})}
+                                />
+                            </div>
+                            <button type="submit" className="form-submit">
+                                Send Inquiry
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            );
+        }
+
+        // Footer
+        function Footer({ onNavigate, onInquire }) {
+            return (
+                <footer>
+                    <div className="footer-content">
+                        <div className="footer-brand">
+                            <div className="footer-logo">Didi Arba</div>
+                            <p className="footer-tagline">
+                                A jewellery house dedicated exclusively to pearl necklaces. 
+                                One-of-a-kind pieces, never reproduced.
+                            </p>
+                        </div>
+                        <div className="footer-section">
+                            <h4>Explore</h4>
+                            <ul className="footer-links">
+                                <li><a onClick={() => onNavigate('home')}>Collections</a></li>
+                                <li><a onClick={() => onNavigate('atelier')}>The Atelier</a></li>
+                                <li><a onClick={() => onNavigate('journal')}>Journal</a></li>
+                                <li><a onClick={onInquire}>Inquire</a></li>
+                            </ul>
+                        </div>
+                        <div className="footer-section">
+                            <h4>Collections</h4>
+                            <ul className="footer-links">
+                                {collectionsData.map(c => (
+                                    <li key={c.id}>
+                                        <a onClick={() => onNavigate('collection', c.id)}>{c.name}</a>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                        <div className="footer-section">
+                            <h4>Connect</h4>
+                            <ul className="footer-links">
+                                <li><a href="mailto:hello@didiarba.com">hello@didiarba.com</a></li>
+                                <li><a href="#">Instagram</a></li>
+                                <li><a href="#">Pinterest</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div className="footer-bottom">
+                        <div>© 2024 Didi Arba. All rights reserved.</div>
+                        <div>
+                            <a href="#" style={{color: 'var(--dove)', textDecoration: 'none', marginRight: '24px'}}>
+                                Privacy Policy
+                            </a>
+                            <a href="#" style={{color: 'var(--dove)', textDecoration: 'none'}}>
+                                Terms of Service
+                            </a>
+                        </div>
+                    </div>
+                </footer>
+            );
+        }
+
+        // Main App
+        function App() {
+            const [currentPage, setCurrentPage] = useState('home');
+            const [pageData, setPageData] = useState({});
+            const [showInquiry, setShowInquiry] = useState(false);
+            const [showLoader, setShowLoader] = useState(true);
+
+            useEffect(() => {
+                setTimeout(() => setShowLoader(false), 1000);
+            }, []);
+
+            useEffect(() => {
+                window.scrollTo(0, 0);
+            }, [currentPage]);
+
+            const handleNavigate = (page, ...data) => {
+                setCurrentPage(page);
+                setPageData({ collectionId: data[0], productId: data[1] });
+            };
+
+            const renderPage = () => {
+                switch(currentPage) {
+                    case 'home':
+                        return <HomePage onNavigate={handleNavigate} onInquire={() => setShowInquiry(true)} />;
+                    case 'collection':
+                        return <CollectionPage collectionId={pageData.collectionId} onNavigate={handleNavigate} onInquire={() => setShowInquiry(true)} />;
+                    case 'product':
+                        return <ProductPage collectionId={pageData.collectionId} productId={pageData.productId} onInquire={() => setShowInquiry(true)} />;
+                    case 'atelier':
+                        return <AtelierPage />;
+                    case 'journal':
+                        return <JournalPage />;
+                    default:
+                        return <HomePage onNavigate={handleNavigate} onInquire={() => setShowInquiry(true)} />;
+                }
+            };
+
+            return (
+                <>
+                    {showLoader && (
+                        <div className="page-loader">
+                            <div className="loader-ring"></div>
+                        </div>
+                    )}
+
+                    <Navigation 
+                        currentPage={currentPage}
+                        onNavigate={handleNavigate}
+                        onInquire={() => setShowInquiry(true)}
+                    />
+
+                    {renderPage()}
+
+                    <Footer 
+                        onNavigate={handleNavigate}
+                        onInquire={() => setShowInquiry(true)}
+                    />
+
+                    <InquiryModal
+                        isOpen={showInquiry}
+                        onClose={() => setShowInquiry(false)}
+                    />
+                </>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
